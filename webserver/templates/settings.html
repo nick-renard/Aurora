@@ -50,7 +50,7 @@
                         <span class="font-16 font-700 color-highlight" id="brightness_value">{{hdmi_brightness}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Overall brightness of the captured image. Raise it if the LEDs look too dim; lower it if colours look washed out or too bright.</p>
-                    <input id="hdmi_brightness" type="range" data-slider-min="-64" data-slider-max="64" data-slider-step="1" data-slider-value="{{hdmi_brightness}}" />
+                    <input id="hdmi_brightness" type="range" min="-64" max="64" step="1" data-slider-min="-64" data-slider-max="64" data-slider-step="1" data-slider-value="{{hdmi_brightness}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min &minus;64</span><span>Max 64</span></div>
                 </div>
 
@@ -61,7 +61,7 @@
                         <span class="font-16 font-700 color-highlight" id="saturation_value">{{hdmi_saturation}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Colour intensity. Higher = more vivid, punchy colours; lower = more muted / pastel. 255 is the maximum.</p>
-                    <input id="hdmi_saturation" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_saturation}}" />
+                    <input id="hdmi_saturation" type="range" min="0" max="255" step="1" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_saturation}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 255</span></div>
                 </div>
 
@@ -72,7 +72,7 @@
                         <span class="font-16 font-700 color-highlight" id="contrast_value">{{hdmi_contrast}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Difference between dark and light areas. Higher = punchier, more separated colours; lower = flatter and softer.</p>
-                    <input id="hdmi_contrast" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_contrast}}" />
+                    <input id="hdmi_contrast" type="range" min="0" max="255" step="1" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_contrast}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 255</span></div>
                 </div>
 
@@ -83,7 +83,7 @@
                         <span class="font-16 font-700 color-highlight" id="hue_value">{{hdmi_hue}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Rotates all colours around the colour wheel. 0 is neutral; nudge it up or down if the colours look off (e.g. a blue or green cast).</p>
-                    <input id="hdmi_hue" type="range" data-slider-min="-40" data-slider-max="40" data-slider-step="1" data-slider-value="{{hdmi_hue}}" />
+                    <input id="hdmi_hue" type="range" min="-40" max="40" step="1" data-slider-min="-40" data-slider-max="40" data-slider-step="1" data-slider-value="{{hdmi_hue}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min &minus;40</span><span>Max 40</span></div>
                 </div>
             </div>
@@ -100,7 +100,7 @@
                         <span class="font-16 font-700 color-highlight" id="gamma_value">{{aurora_gamma}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">The LED brightness curve. Below 1.0 lifts shadows (brighter in dark scenes); above 1.0 deepens them (more contrast, darker darks). 1.0 is linear/default.</p>
-                    <input id="aurora_gamma" type="range" data-slider-min="0.1" data-slider-max="3.0" data-slider-step="0.1" data-slider-value="{{aurora_gamma}}" />
+                    <input id="aurora_gamma" type="range" min="0.1" max="3.0" step="0.1" data-slider-min="0.1" data-slider-max="3.0" data-slider-step="0.1" data-slider-value="{{aurora_gamma}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0.1</span><span>Max 3.0</span></div>
                 </div>
 
@@ -111,7 +111,7 @@
                         <span class="font-16 font-700 color-highlight" id="dark_threshold_value">{{aurora_dark_threshold}}</span>
                     </div>
                     <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Any captured pixel darker than this is treated as black, so those LEDs switch off. Raise it to ignore dark backgrounds / letterboxing. 0 = disabled.</p>
-                    <input id="aurora_dark_threshold" type="range" data-slider-min="0" data-slider-max="100" data-slider-step="1" data-slider-value="{{aurora_dark_threshold}}" />
+                    <input id="aurora_dark_threshold" type="range" min="0" max="100" step="1" data-slider-min="0" data-slider-max="100" data-slider-step="1" data-slider-value="{{aurora_dark_threshold}}" />
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 100</span></div>
                 </div>
 

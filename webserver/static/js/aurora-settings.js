@@ -133,12 +133,12 @@ function loadCurrentConfig() {
 }
 
 function updateValueDisplays() {
-    $('#brightness_value').text($('#hdmi_brightness').val());
-    $('#saturation_value').text($('#hdmi_saturation').val());
-    $('#contrast_value').text($('#hdmi_contrast').val());
-    $('#hue_value').text($('#hdmi_hue').val());
-    $('#gamma_value').text($('#aurora_gamma').val());
-    $('#dark_threshold_value').text($('#aurora_dark_threshold').val());
+    $('#brightness_value').text($('#hdmi_brightness').slider('getValue'));
+    $('#saturation_value').text($('#hdmi_saturation').slider('getValue'));
+    $('#contrast_value').text($('#hdmi_contrast').slider('getValue'));
+    $('#hue_value').text($('#hdmi_hue').slider('getValue'));
+    $('#gamma_value').text($('#aurora_gamma').slider('getValue'));
+    $('#dark_threshold_value').text($('#aurora_dark_threshold').slider('getValue'));
 }
 
 // Update value displays when sliders move
@@ -171,12 +171,12 @@ $('#save_settings_button').on("click", function(event) {
     event.preventDefault();
     
     const settings = {
-        brightness: parseInt($('#hdmi_brightness').val()),
-        saturation: parseInt($('#hdmi_saturation').val()),
-        contrast: parseInt($('#hdmi_contrast').val()),
-        hue: parseInt($('#hdmi_hue').val()),
-        gamma: parseFloat($('#aurora_gamma').val()),
-        dark_threshold: parseInt($('#aurora_dark_threshold').val())
+        brightness: parseInt($('#hdmi_brightness').slider('getValue')),
+        saturation: parseInt($('#hdmi_saturation').slider('getValue')),
+        contrast: parseInt($('#hdmi_contrast').slider('getValue')),
+        hue: parseInt($('#hdmi_hue').slider('getValue')),
+        gamma: parseFloat($('#aurora_gamma').slider('getValue')),
+        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue'))
     };
     
     $.ajax({
