@@ -5,6 +5,7 @@
         <h1>Custom Settings</h1>
         <p class="mb-3">
             Adjust HDMI capture and Aurora settings to fine-tune your ambient lighting experience.
+            Each slider shows its current value, what it does, and its minimum / maximum range.
         </p>
 
         <!-- System Status -->
@@ -34,79 +35,94 @@
 
         <div class="divider mb-3"></div>
 
-        <h5 class="font-16 font-700 mb-2">HDMI Capture Settings</h5>
-        <p class="font-11 opacity-70 mb-3">Adjust the video input settings for optimal color capture</p>
-        
-        <div class="row mb-3">
-            <div class="col-4 pt-2">
-                <span class="font-13">Brightness</span>
+        <!-- ================= TWO COLUMN SETTINGS ================= -->
+        <div class="row">
+
+            <!-- LEFT: HDMI Capture Settings -->
+            <div class="col-12 col-md-6 mb-3">
+                <h5 class="font-16 font-700 mb-1"><i class="fa fa-video-camera mr-1 opacity-70"></i>HDMI Capture Settings</h5>
+                <p class="font-11 opacity-70 mb-3">How Aurora reads the incoming video. These change the raw colours sampled from your source (PS5 / Apple TV / etc.).</p>
+
+                <!-- Brightness -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-sun-o mr-1 opacity-70"></i>Brightness</span>
+                        <span class="font-16 font-700 color-highlight" id="brightness_value">{{hdmi_brightness}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Overall brightness of the captured image. Raise it if the LEDs look too dim; lower it if colours look washed out or too bright.</p>
+                    <input id="hdmi_brightness" type="range" data-slider-min="-64" data-slider-max="64" data-slider-step="1" data-slider-value="{{hdmi_brightness}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min &minus;64</span><span>Max 64</span></div>
+                </div>
+
+                <!-- Saturation -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-tint mr-1 opacity-70"></i>Saturation</span>
+                        <span class="font-16 font-700 color-highlight" id="saturation_value">{{hdmi_saturation}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Colour intensity. Higher = more vivid, punchy colours; lower = more muted / pastel. 255 is the maximum.</p>
+                    <input id="hdmi_saturation" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_saturation}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 255</span></div>
+                </div>
+
+                <!-- Contrast -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-adjust mr-1 opacity-70"></i>Contrast</span>
+                        <span class="font-16 font-700 color-highlight" id="contrast_value">{{hdmi_contrast}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Difference between dark and light areas. Higher = punchier, more separated colours; lower = flatter and softer.</p>
+                    <input id="hdmi_contrast" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1" data-slider-value="{{hdmi_contrast}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 255</span></div>
+                </div>
+
+                <!-- Hue -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-paint-brush mr-1 opacity-70"></i>Hue</span>
+                        <span class="font-16 font-700 color-highlight" id="hue_value">{{hdmi_hue}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Rotates all colours around the colour wheel. 0 is neutral; nudge it up or down if the colours look off (e.g. a blue or green cast).</p>
+                    <input id="hdmi_hue" type="range" data-slider-min="-40" data-slider-max="40" data-slider-step="1" data-slider-value="{{hdmi_hue}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min &minus;40</span><span>Max 40</span></div>
+                </div>
             </div>
-            <div class="col-8">
-                <input id="hdmi_brightness" type="range" data-slider-min="-64" data-slider-max="64" data-slider-step="1"
-                    data-slider-value="{{hdmi_brightness}}" />
-                <span id="brightness_value" class="font-11 opacity-70">{{hdmi_brightness}}</span>
+
+            <!-- RIGHT: Aurora Settings -->
+            <div class="col-12 col-md-6 mb-3">
+                <h5 class="font-16 font-700 mb-1"><i class="fa fa-magic mr-1 opacity-70"></i>Aurora Settings</h5>
+                <p class="font-11 opacity-70 mb-3">How Aurora turns the captured colours into LED output. These change the look of the lights themselves.</p>
+
+                <!-- Gamma -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-line-chart mr-1 opacity-70"></i>Gamma</span>
+                        <span class="font-16 font-700 color-highlight" id="gamma_value">{{aurora_gamma}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">The LED brightness curve. Below 1.0 lifts shadows (brighter in dark scenes); above 1.0 deepens them (more contrast, darker darks). 1.0 is linear/default.</p>
+                    <input id="aurora_gamma" type="range" data-slider-min="0.1" data-slider-max="3.0" data-slider-step="0.1" data-slider-value="{{aurora_gamma}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0.1</span><span>Max 3.0</span></div>
+                </div>
+
+                <!-- Dark Threshold -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-moon-o mr-1 opacity-70"></i>Dark Threshold</span>
+                        <span class="font-16 font-700 color-highlight" id="dark_threshold_value">{{aurora_dark_threshold}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">Any captured pixel darker than this is treated as black, so those LEDs switch off. Raise it to ignore dark backgrounds / letterboxing. 0 = disabled.</p>
+                    <input id="aurora_dark_threshold" type="range" data-slider-min="0" data-slider-max="100" data-slider-step="1" data-slider-value="{{aurora_dark_threshold}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 100</span></div>
+                </div>
+
+                <div class="alert bg-blue-dark rounded-s font-11 opacity-80" style="padding:12px 14px;">
+                    <i class="fa fa-info-circle mr-1"></i>
+                    Tip: for a full-frame 16:9 source, use the <strong>16x9</strong> extension. If colours look dim on dark scenes, try raising <em>Gamma</em> slightly below 1.0 (e.g. 0.9) or lowering <em>Dark Threshold</em>.
+                </div>
             </div>
+
         </div>
-
-        <div class="row mb-3">
-            <div class="col-4 pt-2">
-                <span class="font-13">Saturation</span>
-            </div>
-            <div class="col-8">
-                <input id="hdmi_saturation" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1"
-                    data-slider-value="{{hdmi_saturation}}" />
-                <span id="saturation_value" class="font-11 opacity-70">{{hdmi_saturation}}</span>
-            </div>
-        </div>
-
-        <div class="row mb-3">
-            <div class="col-4 pt-2">
-                <span class="font-13">Contrast</span>
-            </div>
-            <div class="col-8">
-                <input id="hdmi_contrast" type="range" data-slider-min="0" data-slider-max="255" data-slider-step="1"
-                    data-slider-value="{{hdmi_contrast}}" />
-                <span id="contrast_value" class="font-11 opacity-70">{{hdmi_contrast}}</span>
-            </div>
-        </div>
-
-        <div class="row mb-4">
-            <div class="col-4 pt-2">
-                <span class="font-13">Hue</span>
-            </div>
-            <div class="col-8">
-                <input id="hdmi_hue" type="range" data-slider-min="-40" data-slider-max="40" data-slider-step="1"
-                    data-slider-value="{{hdmi_hue}}" />
-                <span id="hue_value" class="font-11 opacity-70">{{hdmi_hue}}</span>
-            </div>
-        </div>
-
-        <div class="divider mb-3"></div>
-
-        <h5 class="font-16 font-700 mb-2">Aurora Settings</h5>
-        <p class="font-11 opacity-70 mb-3">Fine-tune color and brightness behavior</p>
-
-        <div class="row mb-3">
-            <div class="col-4 pt-2">
-                <span class="font-13">Gamma</span>
-            </div>
-            <div class="col-8">
-                <input id="aurora_gamma" type="range" data-slider-min="0.1" data-slider-max="3.0" data-slider-step="0.1"
-                    data-slider-value="{{aurora_gamma}}" />
-                <span id="gamma_value" class="font-11 opacity-70">{{aurora_gamma}}</span>
-            </div>
-        </div>
-
-        <div class="row mb-4">
-            <div class="col-4 pt-2">
-                <span class="font-13">Dark Threshold</span>
-            </div>
-            <div class="col-8">
-                <input id="aurora_dark_threshold" type="range" data-slider-min="0" data-slider-max="100" data-slider-step="1"
-                    data-slider-value="{{aurora_dark_threshold}}" />
-                <span id="dark_threshold_value" class="font-11 opacity-70">{{aurora_dark_threshold}}</span>
-            </div>
-        </div>
+        <!-- ================= END TWO COLUMN ================= -->
 
         <div class="divider mb-3"></div>
 
