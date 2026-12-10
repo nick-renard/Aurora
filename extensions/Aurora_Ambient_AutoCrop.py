@@ -24,24 +24,36 @@ class Aurora_Ambient_AutoCrop(AuroraExtension):
         return super().takeScreenShot(filepath, self.edgeDarkness)
 
     def autocrop(self, image, threshold=0):
-        """Crops any edges below or equal to threshold
-        Crops blank image to 1x1.
-        Returns cropped image.
+        """Crops edges <= threshold. Detection runs on a small downscaled copy
+        (C-speed, a few hundred px) instead of the full frame -- doing the
+        max/reduce passes on the full 720p/1080p frame every frame is what
+        tanks the FPS and makes the lights lag behind the picture.
+        Returns cropped image (1x1 if nothing is above threshold).
         """
-        if len(image.shape) == 3:
-            flatImage = np.max(image, 2)
-        else:
-            flatImage = image
-        assert len(flatImage.shape) == 2
+        h, w = image.shape[:2]
+        if h < 2 or w < 2:
+            return image[:1, :1]
 
-        rows = np.where(np.max(flatImage, 0) > threshold)[0]
-        if rows.size:
-            cols = np.where(np.max(flatImage, 1) > threshold)[0]
-            image = image[cols[0] : cols[-1] + 1, rows[0] : rows[-1] + 1]
-        else:
-            image = image[:1, :1]
+        target_w = 160
+        target_h = max(1, int(round(h * target_w / float(w))))
+        small = cv2.resize(
+            image, (target_w, target_h), interpolation=cv2.INTER_NEAREST
+        )
+        flat = np.max(small, axis=2)  # per-pixel brightness on the tiny image
+        col_mask = np.max(flat, axis=0) > threshold  # per source-column
+        row_mask = np.max(flat, axis=1) > threshold  # per source-row
+        xs = np.where(col_mask)[0]
+        ys = np.where(row_mask)[0]
+        if xs.size == 0 or ys.size == 0:
+            return image[:1, :1]
 
-        return image
+        x0 = int(xs[0] * w / target_w)
+        x1 = int((xs[-1] + 1) * w / target_w)
+        y0 = int(ys[0] * h / target_h)
+        y1 = int((ys[-1] + 1) * h / target_h)
+        if x1 <= x0 or y1 <= y0:
+            return image[:1, :1]
+        return image[y0:y1, x0:x1]
 
     def visualise(self):
         # Capture the video frame
