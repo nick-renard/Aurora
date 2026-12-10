@@ -961,6 +961,22 @@ class Aurora_Webserver(object):
 
     @cherrypy.tools.json_out()
     @cherrypy.expose
+    def restart(self):
+        """Restart the Aurora service (systemd) and respond immediately."""
+        import subprocess
+
+        def _do_restart():
+            time.sleep(0.5)
+            try:
+                subprocess.Popen(["/bin/systemctl", "restart", "aurora"])
+            except Exception as exc:  # noqa: BLE001
+                logging.error("Aurora restart failed: %s", exc)
+
+        threading.Thread(target=_do_restart, daemon=True).start()
+        return {"status": "restarting"}
+
+    @cherrypy.tools.json_out()
+    @cherrypy.expose
     def screenshot(self):
         self.manager.takeScreenshot()
         self.manager.makePixelImage()
