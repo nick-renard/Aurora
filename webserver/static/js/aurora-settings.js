@@ -20,6 +20,8 @@ $(document).ready(function() {
     
     // Now load the config values
     loadCurrentConfig();
+    // Load saved presets into the dropdown
+    loadPresets();
 });
 
 // Extension selector change
@@ -242,3 +244,103 @@ function showMessage(message, type) {
         alertBox.fadeOut();
     }, 3000);
 }
+
+
+// ===================== Config Presets =====================
+function loadPresets(selectName) {
+    $.ajax({
+        url: "/profiles",
+        method: "GET",
+        success: function (resp) {
+            if (resp.status !== "success") return;
+            const sel = $('#preset_select');
+            sel.empty();
+            const names = Object.keys(resp.profiles || {}).sort();
+            if (names.length === 0) {
+                sel.append('<option value="">(no presets saved)</option>');
+            } else {
+                names.forEach(function (n) {
+                    sel.append($('<option>').val(n).text(n));
+                });
+                if (selectName) sel.val(selectName);
+            }
+        },
+        error: function () { /* non-fatal */ }
+    });
+}
+
+function currentSliderSettings() {
+    return {
+        brightness: parseInt($('#hdmi_brightness').slider('getValue')),
+        saturation: parseInt($('#hdmi_saturation').slider('getValue')),
+        contrast: parseInt($('#hdmi_contrast').slider('getValue')),
+        hue: parseInt($('#hdmi_hue').slider('getValue')),
+        gamma: parseFloat($('#aurora_gamma').slider('getValue')),
+        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue'))
+    };
+}
+
+$('#save_preset_button').on('click', function (event) {
+    event.preventDefault();
+    const name = ($('#preset_name').val() || '').trim();
+    if (!name) { showMessage("Enter a preset name first.", "error"); return; }
+    $.ajax({
+        url: "/save_profile",
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({ name: name, settings: currentSliderSettings() }),
+        success: function (resp) {
+            if (resp.status === "success") {
+                showMessage(resp.message, "success");
+                $('#preset_name').val('');
+                loadPresets(name);
+            } else {
+                showMessage(resp.message || "Error saving preset.", "error");
+            }
+        },
+        error: function (x, s, err) { showMessage("Error saving preset: " + err, "error"); }
+    });
+});
+
+$('#apply_preset_button').on('click', function (event) {
+    event.preventDefault();
+    const name = $('#preset_select').val();
+    if (!name) { showMessage("No preset selected.", "error"); return; }
+    $.ajax({
+        url: "/apply_profile",
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({ name: name }),
+        success: function (resp) {
+            if (resp.status === "success") {
+                showMessage("Applied preset: " + name, "success");
+                // reflect the applied values in the sliders
+                loadCurrentConfig();
+                setTimeout(refreshPreview, 300);
+            } else {
+                showMessage(resp.message || "Error applying preset.", "error");
+            }
+        },
+        error: function (x, s, err) { showMessage("Error applying preset: " + err, "error"); }
+    });
+});
+
+$('#delete_preset_button').on('click', function (event) {
+    event.preventDefault();
+    const name = $('#preset_select').val();
+    if (!name) { showMessage("No preset selected.", "error"); return; }
+    if (!confirm("Delete preset '" + name + "'?")) return;
+    $.ajax({
+        url: "/delete_profile",
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({ name: name }),
+        success: function (resp) {
+            if (resp.status === "success") {
+                showMessage("Deleted preset: " + name, "success");
+                loadPresets();
+            }
+        },
+        error: function (x, s, err) { showMessage("Error deleting preset: " + err, "error"); }
+    });
+});

@@ -908,7 +908,87 @@ class Aurora_Webserver(object):
     @cherrypy.expose
     def update_aurora_config(self):
         """Update Aurora configuration settings (brightness, contrast, gamma, etc.)"""
-        input_json = cherrypy.request.json
+        return self._apply_aurora_settings(cherrypy.request.json)
+
+    # ---- Config presets -------------------------------------------------
+    def _profiles_path(self):
+        return os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "profiles.json"
+        )
+
+    def _load_profiles(self):
+        try:
+            with open(self._profiles_path(), "r") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def _save_profiles(self, profiles):
+        path = self._profiles_path()
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(profiles, f, indent=2)
+        os.replace(tmp, path)
+
+    @cherrypy.tools.json_out()
+    @cherrypy.expose
+    def profiles(self, **kwargs):
+        return {"status": "success", "profiles": self._load_profiles()}
+
+    @cherrypy.tools.json_out()
+    @cherrypy.tools.json_in()
+    @cherrypy.expose
+    def save_profile(self):
+        j = cherrypy.request.json
+        name = (j.get("name") or "").strip()
+        settings = j.get("settings")
+        if not name or not isinstance(settings, dict):
+            return {"status": "error", "message": "A name and settings are required."}
+        profiles = self._load_profiles()
+        profiles[name] = {
+            k: settings[k]
+            for k in (
+                "brightness",
+                "saturation",
+                "contrast",
+                "hue",
+                "gamma",
+                "dark_threshold",
+            )
+            if k in settings
+        }
+        self._save_profiles(profiles)
+        return {
+            "status": "success",
+            "message": "Saved preset '{}'".format(name),
+            "profiles": profiles,
+        }
+
+    @cherrypy.tools.json_out()
+    @cherrypy.tools.json_in()
+    @cherrypy.expose
+    def delete_profile(self):
+        j = cherrypy.request.json
+        name = (j.get("name") or "").strip()
+        profiles = self._load_profiles()
+        if name in profiles:
+            del profiles[name]
+            self._save_profiles(profiles)
+        return {"status": "success", "profiles": profiles}
+
+    @cherrypy.tools.json_out()
+    @cherrypy.tools.json_in()
+    @cherrypy.expose
+    def apply_profile(self):
+        j = cherrypy.request.json
+        name = (j.get("name") or "").strip()
+        profiles = self._load_profiles()
+        if name not in profiles:
+            return {"status": "error", "message": "Preset '{}' not found.".format(name)}
+        return self._apply_aurora_settings(profiles[name])
+
+    def _apply_aurora_settings(self, input_json):
         errors = []
         updated_settings = []
         
