@@ -2,8 +2,36 @@
 
 ![Aurora Example](https://github.com/AndrewMohawk/Aurora/raw/master/github/Aurora_Ambient_Light_test_video.gif)
 
-# Aurora
-Aurora is an ambient light system built with an HDMI switch, and HDMI capture card, a Raspberry Pi and an LED strip. There is a full writeup of how this came to be at https://www.andrewmohawk.com/2021/05/25/aurora-ambient-lighting/ and a build guide at https://www.andrewmohawk.com/2021/05/24/aurora-how-to-build/
+# Aurora (maintained fork)
+
+> This is **[nick-renard/Aurora](https://github.com/nick-renard/Aurora)**, a maintained fork of
+> [AndrewMohawk/Aurora](https://github.com/AndrewMohawk/Aurora). The upstream project is no longer
+> actively maintained. This fork adds fixes and extra HTTP endpoints, and is the version the
+> **Home Assistant integration** targets.
+
+Aurora is an ambient light system built with an HDMI switch, an HDMI capture card, a Raspberry Pi and an LED strip. There is a full writeup of how this came to be at https://www.andrewmohawk.com/2021/05/25/aurora-ambient-lighting/ and a build guide at https://www.andrewmohawk.com/2021/05/24/aurora-how-to-build/
+
+## 🏠 Home Assistant integration
+
+Control Aurora from Home Assistant with **[Aurora Ambient Lights](https://github.com/nick-renard/ha-aurora-ambient-lights)** (HACS / Marketplace):
+
+- 💡 **Light entity** — on/off, plus every extension/effect on the Pi as a native `effect_list`.
+- 🎛️ **Live configuration** — pixel counts, dark threshold, gamma and HDMI brightness/saturation/contrast/hue. Change them from Home Assistant and they apply **instantly**; values are read live from the Pi.
+- 🔁 **Restart Aurora** button — restarts the `aurora` service.
+
+**This integration requires this fork**, because it uses the endpoints added here (the upstream AndrewMohawk version lacks them):
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /get_config` | Returns current settings as JSON |
+| `POST /update_aurora_config` | Set HDMI / gamma / dark threshold live (and save) |
+| `POST /restart` | Restart the Aurora service |
+| `POST /update_LED_config` | Pixel counts (applied live) |
+
+### Install the HA side
+In Home Assistant: **HACS → Integrations → ⋮ → Custom repositories** → add
+`https://github.com/nick-renard/ha-aurora-ambient-lights` (category: Integration), install, restart.
+Then **Settings → Devices & Services → Add Integration → Aurora Ambient Lights** and enter the Pi's IP.
 
 # Help
 Feel free to submit PRs for the project to improve the code base or add your own visualisations. Please remember to update the VERSION when you are doing a new PR. If you *need* help with any part of the project feel free to email or you can join the gitter at https://gitter.im/AuroraAmbientLighting/community 
@@ -19,9 +47,7 @@ The install for this requires a hardware and software setup. You can follow the 
 The flow diagram looks as follows:
 ![Aurora Flow diagram](https://www.andrewmohawk.com/wp-content/uploads/2021/05/Aurora-Flow-Diagram.png)
 
-For just grabbing the software you can use this one liner:
+For just grabbing the software, use this fork's installer (it clones **nick-renard/Aurora**):
 ```
-wget https://raw.githubusercontent.com/AndrewMohawk/Aurora/master/install.sh -O - | sudo /bin/bash
+wget https://raw.githubusercontent.com/nick-renard/Aurora/master/install.sh -O - | sudo /bin/bash
 ```
-
-
