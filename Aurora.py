@@ -1168,6 +1168,12 @@ if __name__ == "__main__":
             "/assets": {
                 "tools.staticdir.on": True,
                 "tools.staticdir.dir": "./webserver/static",
+                # Force browsers to revalidate static assets (JS/CSS) so an
+                # updated file is always picked up after a deploy / refresh.
+                "tools.response_headers.on": True,
+                "tools.response_headers.headers": [
+                    ("Cache-Control", "no-cache, max-age=0, must-revalidate")
+                ],
             },
             "/favicon.ico": {
                 "tools.staticfile.on": True,

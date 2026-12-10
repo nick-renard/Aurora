@@ -35,6 +35,39 @@
 
         <div class="divider mb-3"></div>
 
+        <!-- ================= PRESETS (top) ================= -->
+        <h5 class="font-16 font-700 mb-1"><i class="fa fa-bookmark mr-1 opacity-70"></i>Presets</h5>
+        <p class="font-11 opacity-70 mb-3">Save the current slider values as a named preset, then re-apply that whole group with one click.</p>
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-6 mb-2">
+                <label class="font-12 font-600 mb-1" for="preset_name">Save current values as</label>
+                <div class="d-flex align-items-center">
+                    <input id="preset_name" type="text" class="form-control" placeholder="e.g. Movies, Gaming, Night" style="flex:1 1 auto;min-width:0;margin-right:8px;" />
+                    <a href="#" id="save_preset_button" class="btn btn-s rounded-xs text-uppercase font-900 shadow-s bg-green-dark" style="white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;">
+                        <i class="fa fa-save mr-1"></i> Save
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 mb-2">
+                <label class="font-12 font-600 mb-1" for="preset_select">Apply saved preset</label>
+                <div class="d-flex align-items-center">
+                    <select id="preset_select" class="form-control" style="flex:1 1 auto;min-width:0;margin-right:8px;">
+                        <option value="">(no presets saved)</option>
+                    </select>
+                    <a href="#" id="apply_preset_button" class="btn btn-s rounded-xs text-uppercase font-900 shadow-s bg-blue-light" style="white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;margin-right:8px;">
+                        <i class="fa fa-check mr-1"></i> Apply
+                    </a>
+                    <a href="#" id="delete_preset_button" class="btn btn-s rounded-xs font-900 shadow-s bg-red-light" style="white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;" title="Delete selected preset">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- ================= END PRESETS ================= -->
+
+        <div class="divider mb-3"></div>
+
         <!-- ================= TWO COLUMN SETTINGS ================= -->
         <div class="row">
 
@@ -126,33 +159,19 @@
 
         <div class="divider mb-3"></div>
 
-        <!-- Presets -->
-        <h5 class="font-16 font-700 mb-1"><i class="fa fa-bookmark mr-1 opacity-70"></i>Presets</h5>
-        <p class="font-11 opacity-70 mb-3">Save the current slider values as a named preset, then re-apply that whole group with one click.</p>
-
-        <div class="row mb-2">
-            <div class="col-12 col-md-6 mb-2">
-                <label class="font-12 font-600 mb-1" for="preset_name">Save current values as</label>
-                <div class="d-flex">
-                    <input id="preset_name" type="text" class="form-control" placeholder="e.g. Movies, Gaming, Night" style="margin-right:8px;" />
-                    <a href="#" id="save_preset_button" class="btn btn-xs rounded-xs text-uppercase font-900 shadow-s bg-green-dark" style="white-space:nowrap;">
-                        <i class="fa fa-save"></i> Save
-                    </a>
-                </div>
+        <!-- Reset / Save (above preview) -->
+        <div class="row">
+            <div class="col-6">
+                <a href="#" id="reset_button"
+                    class="btn btn-m btn-full mb-3 rounded-xs text-uppercase font-900 shadow-s bg-red-light">
+                    <i class="fa fa-undo mr-1"></i> Reset
+                </a>
             </div>
-            <div class="col-12 col-md-6 mb-2">
-                <label class="font-12 font-600 mb-1" for="preset_select">Apply saved preset</label>
-                <div class="d-flex">
-                    <select id="preset_select" class="form-control" style="margin-right:8px;">
-                        <option value="">(no presets saved)</option>
-                    </select>
-                    <a href="#" id="apply_preset_button" class="btn btn-xs rounded-xs text-uppercase font-900 shadow-s bg-blue-light" style="white-space:nowrap;margin-right:8px;">
-                        <i class="fa fa-check"></i> Apply
-                    </a>
-                    <a href="#" id="delete_preset_button" class="btn btn-xs rounded-xs text-uppercase font-900 shadow-s bg-red-light" style="white-space:nowrap;" title="Delete selected preset">
-                        <i class="fa fa-trash"></i>
-                    </a>
-                </div>
+            <div class="col-6">
+                <a href="#" id="save_settings_button"
+                    class="btn btn-m btn-full mb-3 rounded-xs text-uppercase font-900 shadow-s bg-green-dark">
+                    <i class="fa fa-save mr-1"></i> Save
+                </a>
             </div>
         </div>
 
@@ -164,7 +183,7 @@
                 <h5 class="font-16 font-700 mb-2">Live Preview</h5>
                 <div class="ml-auto">
                     <a href="#" id="refresh_preview_button" class="btn btn-xs rounded-xs text-uppercase font-900 shadow-s bg-blue-light">
-                        <i class="fa fa-sync"></i> Refresh
+                        <i class="fa fa-sync mr-1"></i> Refresh
                     </a>
                 </div>
             </div>
@@ -179,23 +198,6 @@
                 <p class="mb-0 opacity-70">Enable Aurora to see live preview</p>
             </div>
             {% endif %}
-        </div>
-
-        <div class="divider mb-3"></div>
-
-        <div class="row">
-            <div class="col-6">
-                <a href="#" id="reset_button"
-                    class="btn btn-m btn-full mb-3 rounded-xs text-uppercase font-900 shadow-s bg-red-light">
-                    <i class="fa fa-undo"></i> Reset
-                </a>
-            </div>
-            <div class="col-6">
-                <a href="#" id="save_settings_button"
-                    class="btn btn-m btn-full mb-3 rounded-xs text-uppercase font-900 shadow-s bg-green-dark">
-                    <i class="fa fa-save"></i> Save
-                </a>
-            </div>
         </div>
 
         <div class="alert bg-blue-dark mb-3" role="alert" style="display:none;" id="status_message">
