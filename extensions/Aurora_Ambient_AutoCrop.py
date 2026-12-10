@@ -15,7 +15,6 @@ class Aurora_Ambient_AutoCrop(AuroraExtension):
         self.count = 0
         self.current_frame = False
         self.cropped_frame = False
-        self.percent = 3
         self.edgeDarkness = (
             5  # this defines the darkness that makes the edges for autocrop
         )

@@ -148,6 +148,17 @@
                     <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 0</span><span>Max 100</span></div>
                 </div>
 
+                <!-- Edge Sampling Depth -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-14 font-600"><i class="fa fa-arrows-alt mr-1 opacity-70"></i>Edge Sampling Depth</span>
+                        <span class="font-16 font-700 color-highlight" id="edge_percent_value">{{aurora_edge_percent}}</span>
+                    </div>
+                    <p class="font-11 opacity-70 mb-2" style="line-height:1.35;">How far in from each edge (as a % of the picture) is analysed for colour. Smaller = just the very edge / tighter zones; larger = a deeper band / more averaged, steadier colour.</p>
+                    <input id="aurora_edge_percent" type="range" min="1" max="25" step="1" data-slider-min="1" data-slider-max="25" data-slider-step="1" data-slider-value="{{aurora_edge_percent}}" />
+                    <div class="d-flex justify-content-between font-10 opacity-50 mt-1"><span>Min 1%</span><span>Max 25%</span></div>
+                </div>
+
                 <div class="alert bg-blue-dark rounded-s font-11 opacity-80" style="padding:12px 14px;">
                     <i class="fa fa-info-circle mr-1"></i>
                     Tip: for a full-frame 16:9 source, use the <strong>16x9</strong> extension. If colours look dim on dark scenes, try lowering <em>Gamma</em> slightly (e.g. 0.9) or lowering <em>Dark Threshold</em>.

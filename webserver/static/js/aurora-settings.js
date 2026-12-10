@@ -17,6 +17,7 @@ $(document).ready(function() {
     $('#hdmi_hue').slider();
     $('#aurora_gamma').slider();
     $('#aurora_dark_threshold').slider();
+    $('#aurora_edge_percent').slider();
     
     // Now load the config values
     loadCurrentConfig();
@@ -123,6 +124,7 @@ function loadCurrentConfig() {
                 $('#hdmi_hue').slider('setValue', config.hdmi.hue);
                 $('#aurora_gamma').slider('setValue', config.aurora.gamma);
                 $('#aurora_dark_threshold').slider('setValue', config.aurora.dark_threshold);
+                $('#aurora_edge_percent').slider('setValue', (config.aurora.edge_percent != null ? config.aurora.edge_percent : 3));
                 
                 // Update value displays
                 updateValueDisplays();
@@ -141,6 +143,7 @@ function updateValueDisplays() {
     $('#hue_value').text($('#hdmi_hue').slider('getValue'));
     $('#gamma_value').text($('#aurora_gamma').slider('getValue'));
     $('#dark_threshold_value').text($('#aurora_dark_threshold').slider('getValue'));
+    $('#edge_percent_value').text($('#aurora_edge_percent').slider('getValue'));
 }
 
 // Update value displays when sliders move
@@ -168,6 +171,10 @@ $('#aurora_dark_threshold').on("slide", function(event) {
     $('#dark_threshold_value').text(event.value);
 });
 
+$('#aurora_edge_percent').on("slide", function(event) {
+    $('#edge_percent_value').text(event.value);
+});
+
 // Save button click
 $('#save_settings_button').on("click", function(event) {
     event.preventDefault();
@@ -178,7 +185,8 @@ $('#save_settings_button').on("click", function(event) {
         contrast: parseInt($('#hdmi_contrast').slider('getValue')),
         hue: parseInt($('#hdmi_hue').slider('getValue')),
         gamma: parseFloat($('#aurora_gamma').slider('getValue')),
-        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue'))
+        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue')),
+        edge_percent: parseInt($('#aurora_edge_percent').slider('getValue'))
     };
     
     $.ajax({
@@ -276,7 +284,8 @@ function currentSliderSettings() {
         contrast: parseInt($('#hdmi_contrast').slider('getValue')),
         hue: parseInt($('#hdmi_hue').slider('getValue')),
         gamma: parseFloat($('#aurora_gamma').slider('getValue')),
-        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue'))
+        dark_threshold: parseInt($('#aurora_dark_threshold').slider('getValue')),
+        edge_percent: parseInt($('#aurora_edge_percent').slider('getValue'))
     };
 }
 

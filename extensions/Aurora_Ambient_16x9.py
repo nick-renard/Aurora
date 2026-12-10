@@ -15,7 +15,6 @@ class Aurora_Ambient_16x9(AuroraExtension):
         self.count = 0
         self.current_frame = False
         self.aspect_cropped_frame = False
-        self.percent = 3
         self.aspectRatio = 16.0 / 9.0
 
     def aspectCrop(self, image, ratio):

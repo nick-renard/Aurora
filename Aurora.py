@@ -615,6 +615,11 @@ class Aurora_Webserver(object):
         template_variables["hdmi_hue"] = self.manager.config.getint("HDMI", "HDMI_HUE")
         template_variables["aurora_gamma"] = self.manager.config.getfloat("AURORA", "AURORA_GAMMA")
         template_variables["aurora_dark_threshold"] = self.manager.config.getint("AURORA", "AURORA_DARKTHRESHOLD")
+        template_variables["aurora_edge_percent"] = (
+            self.manager.config.getint("AURORA", "AURORA_EDGE_PERCENT")
+            if self.manager.config.has_option("AURORA", "AURORA_EDGE_PERCENT")
+            else 3
+        )
         
         template_variables["configured"] = self.manager.config.getboolean("GENERAL", "configured")
         template_variables["enabled"] = self.manager.config.getboolean("GENERAL", "enabled")
@@ -888,6 +893,7 @@ class Aurora_Webserver(object):
                 "aurora": {
                     "gamma": self.manager.config.getfloat("AURORA", "AURORA_GAMMA"),
                     "dark_threshold": self.manager.config.getint("AURORA", "AURORA_DARKTHRESHOLD"),
+                    "edge_percent": self.manager.config.getint("AURORA", "AURORA_EDGE_PERCENT") if self.manager.config.has_option("AURORA", "AURORA_EDGE_PERCENT") else 3,
                     "pixel_count_total": self.manager.config.getint("AURORA", "AURORA_PIXELCOUNT_TOTAL"),
                     "pixel_count_left": self.manager.config.getint("AURORA", "AURORA_PIXELCOUNT_LEFT"),
                     "pixel_count_right": self.manager.config.getint("AURORA", "AURORA_PIXELCOUNT_RIGHT"),
@@ -955,6 +961,7 @@ class Aurora_Webserver(object):
                 "hue",
                 "gamma",
                 "dark_threshold",
+                "edge_percent",
             )
             if k in settings
         }
@@ -1048,7 +1055,19 @@ class Aurora_Webserver(object):
                     updated_settings.append(f"dark_threshold={dark_threshold}")
                 except Exception as e:
                     errors.append(f"dark_threshold: {str(e)}")
-            
+
+            if "edge_percent" in input_json:
+                try:
+                    edge_percent = float(input_json["edge_percent"])
+                    val = int(edge_percent) if edge_percent.is_integer() else edge_percent
+                    self.manager.config.set("AURORA", "AURORA_EDGE_PERCENT", str(val))
+                    os.environ["AURORA_EDGE_PERCENT"] = str(edge_percent)
+                    if self.manager.current_extension:
+                        self.manager.current_extension.percent = edge_percent
+                    updated_settings.append(f"edge_percent={val}")
+                except Exception as e:
+                    errors.append(f"edge_percent: {str(e)}")
+
             # Save config if any settings were updated
             if len(updated_settings) > 0:
                 self.manager.saveConfig()

@@ -14,7 +14,6 @@ class Aurora_Ambient_NoCrop(AuroraExtension):
         self.Name = "Aurora Ambient Lighting ( No crop )"
         self.count = 0
         self.current_frame = False
-        self.percent = 3
 
     def autocrop(self, image, threshold=0):
         """Crops any edges below or equal to threshold

@@ -38,6 +38,9 @@ class AuroraExtension:
         self.pixels.brightness = 1
 
         self.gamma = 1.0
+        # Edge sampling depth as a % of each dimension (how far in from each
+        # edge to analyse). Overridden at runtime by AURORA_EDGE_PERCENT.
+        self.percent = 3
 
         # Aurora Specifics
         try:
@@ -50,6 +53,7 @@ class AuroraExtension:
             self.darkThreshhold = int(
                 os.environ["AURORA_DARKTHRESHOLD"]
             )  # this defines if we are gonna bother lighting up the pixels if they are below this threshold
+            self.percent = float(os.environ.get("AURORA_EDGE_PERCENT", self.percent))
         # This is no longer used as it makes it noticably slower :(
 
         except Exception as e:
