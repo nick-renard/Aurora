@@ -218,12 +218,25 @@ class AuroraExtension:
             # Capture the video frame
             ret, frame = self.vid.read()
             if ret == False:
-                self.log(
-                    "We cannot connect to video device anymore, hopefully restarting.."
-                )
-                os._exit(1)
+                # Tolerate transient USB/capture glitches: retry a few times
+                # before giving up, so a momentary drop doesn't kill Aurora.
+                for attempt in range(1, 6):
+                    time.sleep(0.2)
+                    ret, frame = self.vid.read()
+                    if ret == True:
+                        self.log(
+                            "Recovered video capture after {} retr{}".format(
+                                attempt, "y" if attempt == 1 else "ies"
+                            )
+                        )
+                        break
+                if ret == False:
+                    self.log(
+                        "We cannot connect to video device anymore, hopefully restarting.."
+                    )
+                    os._exit(1)
             # TODO: Gamma evaluation -- this slows stuff down, I'm not sure we need it.
-            elif self.gamma > 1:
+            if ret == True and self.gamma > 1:
                 frame = self.adjust_gamma(frame, self.gamma)
             return [ret, frame]
 
