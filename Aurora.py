@@ -111,6 +111,20 @@ class AuroraManager:
                 self.log("Failed to initialise video device")
                 sys.exit(1)
 
+            # Prefer a proper 16:9 high-resolution MJPG feed. Without this the
+            # capture card defaults to 4:3 640x480 YUYV, which mismatches a
+            # 16:9 display and washes out colours.
+            try:
+                self.vid.set(
+                    cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc("M", "J", "P", "G")
+                )
+                self.vid.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
+                self.vid.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
+                self.vid.set(cv2.CAP_PROP_FPS, 30)
+                self.vid.read()  # flush one frame so the new format is applied
+            except Exception as e:
+                self.log("Could not set MJPG/1080p capture: {}".format(str(e)))
+
             self.vid.set(cv2.CAP_PROP_BUFFERSIZE, 2)
             self.vid_w = int(self.vid.get(cv2.CAP_PROP_FRAME_WIDTH))
             self.vid_h = int(self.vid.get(cv2.CAP_PROP_FRAME_HEIGHT))
