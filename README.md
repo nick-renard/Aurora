@@ -51,3 +51,14 @@ For just grabbing the software, use this fork's installer (it clones **nick-rena
 ```
 wget https://raw.githubusercontent.com/nick-renard/Aurora/master/install.sh -O - | sudo /bin/bash
 ```
+
+# Extra LED effects (this fork)
+
+Beyond the original extensions, this fork adds some LED-only ambient effects:
+
+- **Aurora Solid Rainbow Fade** — the whole strip is one colour that smoothly fades through the spectrum together (vs. *Aurora Rainbow*, which spreads the spectrum around the strip).
+- **Aurora Color Wipe** — a bright coloured comet with a fading tail sweeps around the strip.
+- **Aurora Breathing** — a gentle whole-strip breathing glow (warm amber).
+- **Aurora Candle Flicker** — warm candle-light shimmer across the LEDs.
+
+They appear in the extension list like any other effect (restart Aurora once after pulling so it discovers the new files).
