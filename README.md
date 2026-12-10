@@ -60,5 +60,6 @@ Beyond the original extensions, this fork adds some LED-only ambient effects:
 - **Aurora Color Wipe** — a bright coloured comet with a fading tail sweeps around the strip.
 - **Aurora Breathing** — a gentle whole-strip breathing glow (warm amber).
 - **Aurora Candle Flicker** — warm candle-light shimmer across the LEDs.
+- **Aurora Fireplace** — dancing red/orange/yellow flames (a richer, fire-coloured version).
 
 They appear in the extension list like any other effect (restart Aurora once after pulling so it discovers the new files).
