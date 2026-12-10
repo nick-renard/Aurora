@@ -178,8 +178,18 @@ class AuroraManager:
             sys.exit(1)
 
     def saveConfig(self):
-        with open(self.config_file, "w") as configfile:
+        # Write atomically (temp file + rename) so an unclean shutdown or crash
+        # can never leave a truncated/empty config that bricks startup. Keep a
+        # rolling known-good backup of the last valid config.
+        tmp_file = self.config_file + ".tmp"
+        with open(tmp_file, "w") as configfile:
             self.config.write(configfile)
+        try:
+            if os.path.exists(self.config_file) and os.path.getsize(self.config_file) > 0:
+                copyfile(self.config_file, self.config_file + ".bak")
+        except Exception as e:
+            self.log("Could not update config backup: {}".format(str(e)))
+        os.replace(tmp_file, self.config_file)
         self.loadConfig()
 
     def log(self, message):
@@ -202,13 +212,29 @@ class AuroraManager:
         
         self.config.read(self.config_file)
         
-        # Validate required sections exist
+        # Validate required sections exist; auto-recover from the known-good
+        # backup instead of bricking startup on a truncated/empty config.
         required_sections = ["AURORA", "EXTENSIONS", "GENERAL"]
         missing_sections = [s for s in required_sections if not self.config.has_section(s)]
         if missing_sections:
-            print(f"ERROR: Config file is missing required sections: {missing_sections}")
-            print(f"Please ensure {self.config_file} has all required sections or delete it to recreate from backup")
-            sys.exit(1)
+            backup_config = "./config.ini.bak"
+            if os.path.exists(backup_config) and os.path.getsize(backup_config) > 0:
+                self.log(
+                    "Config missing {} - restoring from {}".format(
+                        missing_sections, backup_config
+                    )
+                )
+                copyfile(backup_config, self.config_file)
+                self.config = configparser.ConfigParser()
+                self.config.optionxform = str
+                self.config.read(self.config_file)
+                missing_sections = [
+                    s for s in required_sections if not self.config.has_section(s)
+                ]
+            if missing_sections:
+                print(f"ERROR: Config file is missing required sections: {missing_sections}")
+                print(f"Please ensure {self.config_file} has all required sections or delete it to recreate from backup")
+                sys.exit(1)
 
         # Lets load the enviroment variables
         for key, val in self.config["AURORA"].items():
